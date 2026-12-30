@@ -71,12 +71,12 @@ repositories {
 }
 
 dependencies {
-    implementation "curse.maven:neotinkers-1809650:10596251"
-    implementation "curse.maven:neomantle-1809664:10124943"
+    implementation "curse.maven:neotinkers-1809650:10596470"
+    implementation "curse.maven:neomantle-1809664:10422737"
 
-    runtimeOnly "curse.maven:jei-238222:9885462"
-    runtimeOnly "curse.maven:mezzconfig-1689768:10459388"
-    runtimeOnly "curse.maven:mezzconfiggui-1700987:9575357"
+    runtimeOnly "curse.maven:jei-238222:10458755"
+    runtimeOnly "curse.maven:mezzconfig-1689768:10459390"
+    runtimeOnly "curse.maven:mezzconfiggui-1700987:10467615"
 }
 
 var generateModMetadata = tasks.register("generateModMetadata", ProcessResources) {

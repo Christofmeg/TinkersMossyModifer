@@ -21,10 +21,10 @@ public class DataGenerators {
     @SubscribeEvent
     public static void gatherData(GatherDataEvent.Client event) {
         ResourceManager serverResources = event.getResourceManager(PackType.SERVER_DATA);
-        event.createProvider(ModEnchantmentToModifierProvider::new);
-        event.createProvider(output -> new ModModifierTagProvider(output, serverResources));
-        event.createProvider(ModLanguageProvider::new);
-        event.createProvider(ModItemModelProvider::new);
+        event.addProvider(ModEnchantmentToModifierProvider::new);
+        event.addProvider(output -> new ModModifierTagProvider(output, serverResources));
+        event.addProvider(ModLanguageProvider::new);
+        event.addProvider(ModItemModelProvider::new);
     }
 
 }

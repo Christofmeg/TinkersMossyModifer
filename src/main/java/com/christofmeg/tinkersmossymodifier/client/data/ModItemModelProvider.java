@@ -12,7 +12,7 @@ import org.jetbrains.annotations.NotNull;
 public class ModItemModelProvider extends ModelProvider {
 
     public ModItemModelProvider(PackOutput output) {
-        super(output, TinkersMossyModifier.MOD_ID);
+        super(output);
     }
 
     @Override
