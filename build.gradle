@@ -14,35 +14,27 @@ base {
     archivesName = "${mod_id}-neoforge-${neoforge_supported_versions}"
 }
 
-java.toolchain.languageVersion = JavaLanguageVersion.of(21)
+java.toolchain.languageVersion = JavaLanguageVersion.of(25)
 
 neoForge {
     version = project.neo_version
 
-    parchment {
-        mappingsVersion = project.parchment_mappings_version
-        minecraftVersion = project.parchment_minecraft_version
-    }
-
     runs {
         client {
             client()
-            systemProperty 'neoforge.enabledGameTestNamespaces', project.mod_id
         }
 
         server {
             server()
             programArgument '--nogui'
-            systemProperty 'neoforge.enabledGameTestNamespaces', project.mod_id
         }
 
         gameTestServer {
             type = "gameTestServer"
-            systemProperty 'neoforge.enabledGameTestNamespaces', project.mod_id
         }
 
         data {
-            data()
+            clientData()
             programArguments.addAll '--mod', project.mod_id, '--all', '--output', file('src/generated/resources/').getAbsolutePath(), '--existing', file('src/main/resources/').getAbsolutePath()
         }
 
@@ -79,14 +71,12 @@ repositories {
 }
 
 dependencies {
-    implementation "curse.maven:neotinkers-1809650:10596214"
-    implementation "curse.maven:neomantle-1809664:10632151"
-    implementation files('libs/NeoMantle-1.21.1-v32.jar')
-    implementation "curse.maven:mantle-74924:10729139"
+    implementation "curse.maven:neotinkers-1809650:10596251"
+    implementation "curse.maven:neomantle-1809664:10124943"
 
-    runtimeOnly "curse.maven:jei-238222:9882346"
-    runtimeOnly "curse.maven:mezzconfig-1689768:10459378"
-    runtimeOnly "curse.maven:mezzconfiggui-1700987:9701162"
+    runtimeOnly "curse.maven:jei-238222:9885462"
+    runtimeOnly "curse.maven:mezzconfig-1689768:10459388"
+    runtimeOnly "curse.maven:mezzconfiggui-1700987:9575357"
 }
 
 var generateModMetadata = tasks.register("generateModMetadata", ProcessResources) {
@@ -94,14 +84,11 @@ var generateModMetadata = tasks.register("generateModMetadata", ProcessResources
             minecraft_version      : minecraft_version,
             minecraft_version_range: minecraft_version_range,
             neo_version            : neo_version,
-            loader_version_range   : loader_version_range,
-            neoforge_version_range : neoforge_version_range,
             mod_id                 : mod_id,
             mod_name               : mod_name,
             mod_license            : mod_license,
             mod_version            : mod_version,
             mod_description        : mod_description,
-            mantle_range           : mantle_range
     ]
     inputs.properties replaceProperties
     expand replaceProperties

@@ -46,11 +46,12 @@ public class AutoRepairModifier extends Modifier implements InventoryTickModifie
         int durabilityRepaired = ModConfig.BASE_REPAIR_VALUE.get() + mossyLevel;
         boolean canSeeSky = level.canSeeSky(livingEntity.blockPosition().above());
         if (ModConfig.DOUBLE_REPAIR_RATE_IN_SUN.get()) {
-            boolean sunny = canSeeSky && level.isDay() && !level.isRaining() && !level.isThundering();
+            boolean isDay = level.getOverworldClockTime() % 24000L < 12000L;
+            boolean sunny = canSeeSky && isDay && !level.isRaining() && !level.isThundering();
             if (sunny) durabilityRepaired = (ModConfig.BASE_REPAIR_VALUE.get() + mossyLevel) * 2;
         }
         if (ModConfig.DOUBLE_REPAIR_RATE_IN_RAIN.get()) {
-            boolean raining = canSeeSky && level.getLevelData().isRaining();
+            boolean raining = canSeeSky && level.isRaining();
             if (raining) durabilityRepaired = (ModConfig.BASE_REPAIR_VALUE.get() + mossyLevel) * 2;
         }
         if (durabilityRepaired > durabilityUsed) {

@@ -2,15 +2,15 @@ package com.christofmeg.tinkersmossymodifier.common.data;
 
 import com.christofmeg.tinkersmossymodifier.common.ModRegistries;
 import net.minecraft.data.PackOutput;
-import net.neoforged.neoforge.common.data.ExistingFileHelper;
+import net.minecraft.server.packs.resources.ResourceManager;
 import org.jetbrains.annotations.NotNull;
 import slimeknights.tconstruct.common.TinkerTags;
 import slimeknights.tconstruct.common.data.tags.ModifierTagProvider;
 
 public class ModModifierTagProvider extends ModifierTagProvider {
 
-    public ModModifierTagProvider(PackOutput packOutput, ExistingFileHelper existingFileHelper) {
-        super(packOutput, existingFileHelper);
+    public ModModifierTagProvider(PackOutput packOutput, ResourceManager resourceManager) {
+        super(packOutput, resourceManager);
     }
 
     @Override

@@ -1,5 +1,3 @@
-modLoader="javafml"
-loaderVersion="${loader_version_range}"
 issueTrackerURL="https://github.com/Christofmeg/TinkersMossyModifier/issues"
 license="${mod_license}"
 [[mods]]
@@ -12,7 +10,7 @@ license="${mod_license}"
 [[dependencies.${mod_id}]]
     modId="neoforge"
     type="required"
-    versionRange="${neoforge_version_range}"
+    versionRange="[${neo_version},)"
     ordering="NONE"
     side="BOTH"
 [[dependencies.${mod_id}]]
@@ -30,6 +28,6 @@ license="${mod_license}"
 [[dependencies.${mod_id}]]
     modId="mantle"
     type="required"
-    versionRange="${mantle_range}"
+    versionRange="[26.3-1.21.0-v1.28,)"
     ordering="NONE"
     side="BOTH"

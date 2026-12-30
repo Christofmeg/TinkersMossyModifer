@@ -1,10 +1,7 @@
 {
   "type": "minecraft:crafting_shaped",
-  "category": "misc",
   "key": {
-    "m": {
-      "tag": "c:cobblestones/mossy"
-    }
+    "m": "#c:cobblestones/mossy"
   },
   "pattern": [
     "mmm",
@@ -12,7 +9,6 @@
     "mmm"
   ],
   "result": {
-    "count": 1,
     "id": "tinkersmossymodifier:ball_of_moss"
   }
 }

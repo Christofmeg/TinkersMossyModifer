@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "tinkersmossymodifier:ball_of_moss"
+        "recipes": "tinkersmossymodifier:ball_of_moss"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

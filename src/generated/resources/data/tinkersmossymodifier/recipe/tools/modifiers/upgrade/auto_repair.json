@@ -3,7 +3,7 @@
   "allow_crystal": true,
   "inputs": [
     {
-      "item": "tinkersmossymodifier:ball_of_moss"
+      "ingredient": "tinkersmossymodifier:ball_of_moss"
     }
   ],
   "level": {
@@ -13,7 +13,5 @@
   "slots": {
     "upgrades": 1
   },
-  "tools": {
-    "tag": "tconstruct:modifiable/durability"
-  }
+  "tools": "#tconstruct:modifiable/durability"
 }
