@@ -13,8 +13,12 @@ import net.neoforged.neoforge.common.conditions.IConditionBuilder;
 import org.jetbrains.annotations.NotNull;
 import slimeknights.mantle.recipe.data.IRecipeHelper;
 import slimeknights.tconstruct.common.TinkerTags;
+import slimeknights.tconstruct.library.json.predicate.modifier.ModifierPredicate;
+import slimeknights.tconstruct.library.json.predicate.modifier.SlotTypeModifierPredicate;
 import slimeknights.tconstruct.library.recipe.modifiers.adding.ModifierRecipeBuilder;
 import slimeknights.tconstruct.library.tools.SlotType;
+import slimeknights.tconstruct.tools.recipe.EnchantmentConvertingRecipeBuilder;
+import slimeknights.tconstruct.world.TinkerWorld;
 
 import java.util.concurrent.CompletableFuture;
 
@@ -43,6 +47,21 @@ public class ModRecipeProvider extends RecipeProvider implements IConditionBuild
                 .setMaxLevel(3)
                 .saveSalvage(recipeOutput, prefix(ModRegistries.AUTO_REPAIR_MODIFIER, upgradeSalvage))
                 .save(recipeOutput, prefix(ModRegistries.AUTO_REPAIR_MODIFIER, upgradeFolder));
+
+        for (boolean matchBook : new boolean[]{false, true}) {
+            String suffix = matchBook ? "_book" : "_tool";
+
+            EnchantmentConvertingRecipeBuilder.converting("upgrades", matchBook)
+                    .addInput(TinkerWorld.ichorGeode.asItem())
+                    .addInput(Tags.Items.GEMS_DIAMOND)
+                    .modifierPredicate(ModifierPredicate.and(
+                            new SlotTypeModifierPredicate(SlotType.UPGRADE),
+                            ModifierPredicate.tag(TinkerTags.Modifiers.EXTRACT_UPGRADE_BLACKLIST).inverted()
+                    ))
+                    .save(recipeOutput, TinkersMossyModifier.rl(
+                            "worktable/enchantment_converting/auto_repair" + suffix
+                    ));
+        }
     }
 
     @Override
