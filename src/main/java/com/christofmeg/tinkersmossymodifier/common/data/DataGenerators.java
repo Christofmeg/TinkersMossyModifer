@@ -19,12 +19,12 @@ public class DataGenerators {
         PackOutput output = gen.getPackOutput();
         ExistingFileHelper existingFileHelper = event.getExistingFileHelper();
 
-        boolean server = event.includeServer();
-        gen.addProvider(server, new ModRecipeProvider(output));
+        gen.addProvider(event.includeServer(), new ModRecipeProvider(output));
+        gen.addProvider(event.includeServer(), new ModEnchantmentToModifierProvider(output));
+        gen.addProvider(event.includeServer(), new ModModifierTagProvider(output, existingFileHelper));
 
-        boolean client = event.includeClient();
-        gen.addProvider(client, new ModItemModelProvider(output, existingFileHelper));
-        gen.addProvider(client, new ModLanguageProvider(output, "en_us"));
+        gen.addProvider(event.includeClient(), new ModItemModelProvider(output, existingFileHelper));
+        gen.addProvider(event.includeClient(), new ModLanguageProvider(output));
     }
 
 }
