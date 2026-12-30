@@ -8,5 +8,5 @@ The following options are configurable:
 * Double repair in rain
 * How often the tool/armor should be repaired, once every x gameticks
 * Base repair value, the default value is 2, formula is (2 + mossyLevel) * (2 if sun/rain is enabled)
-* Whether or not experience should be drained to repair
+* Whether experience should be drained to repair
 * How much experience should be drained each repair
