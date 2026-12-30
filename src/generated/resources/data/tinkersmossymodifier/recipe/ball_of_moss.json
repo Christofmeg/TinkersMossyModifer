@@ -3,7 +3,7 @@
   "category": "misc",
   "key": {
     "m": {
-      "tag": "forge:cobblestone/mossy"
+      "tag": "c:cobblestones/mossy"
     }
   },
   "pattern": [
@@ -12,7 +12,7 @@
     "mmm"
   ],
   "result": {
-    "item": "tinkersmossymodifier:ball_of_moss"
-  },
-  "show_notification": true
+    "count": 1,
+    "id": "tinkersmossymodifier:ball_of_moss"
+  }
 }

@@ -1,6 +1,7 @@
 package com.christofmeg.tinkersmossymodifier.common;
 
 import com.christofmeg.tinkersmossymodifier.common.config.ModConfig;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
@@ -15,8 +16,6 @@ import slimeknights.tconstruct.library.tools.nbt.IToolStackView;
 
 public class AutoRepairModifier extends Modifier implements InventoryTickModifierHook {
 
-    public AutoRepairModifier() {}
-
     @Override
     protected void registerHooks(ModuleHookMap.Builder hookBuilder) {
         hookBuilder.addHook(this, ModifierHooks.INVENTORY_TICK);
@@ -29,7 +28,7 @@ public class AutoRepairModifier extends Modifier implements InventoryTickModifie
             if (level.getGameTime() % ModConfig.REPAIR_EVERY_X_GAMETICK.get() == 0) {
                 if (!iToolStackView.isUnbreakable() && stack.isDamageableItem() && iToolStackView.getDamage() > 0 && !iToolStackView.isBroken()) {
                     if (ModConfig.ENABLE_EXPERIENCE_DRAIN.get()) {
-                        if (livingEntity instanceof Player player && player.getExperienceReward() > 0) {
+                        if (livingEntity instanceof Player player && player.getExperienceReward((ServerLevel) level, livingEntity) > 0) {
                             repair(iToolStackView, level, player);
                             player.giveExperiencePoints(-ModConfig.BASE_EXPERIENCE_DRAIN_VALUE.get());
                         }

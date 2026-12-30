@@ -1,19 +1,19 @@
 package com.christofmeg.tinkersmossymodifier.common.config;
 
-import net.minecraftforge.common.ForgeConfigSpec;
+import net.neoforged.neoforge.common.ModConfigSpec;
 
 public class ModConfig {
 
-    private static final ForgeConfigSpec.Builder COMMON_BUILDER = new ForgeConfigSpec.Builder();
+    private static final ModConfigSpec.Builder COMMON_BUILDER = new ModConfigSpec.Builder();
     public static final String CATEGORY_SETTINGS = "Tinkers Mossy Modifier Mod";
 
-    public static ForgeConfigSpec COMMON_CONFIG;
-    public static ForgeConfigSpec.BooleanValue DOUBLE_REPAIR_RATE_IN_SUN;
-    public static ForgeConfigSpec.BooleanValue DOUBLE_REPAIR_RATE_IN_RAIN;
-    public static ForgeConfigSpec.ConfigValue<Integer> REPAIR_EVERY_X_GAMETICK;
-    public static ForgeConfigSpec.ConfigValue<Integer> BASE_REPAIR_VALUE;
-    public static ForgeConfigSpec.BooleanValue ENABLE_EXPERIENCE_DRAIN;
-    public static ForgeConfigSpec.ConfigValue<Integer> BASE_EXPERIENCE_DRAIN_VALUE;
+    public static ModConfigSpec COMMON_CONFIG;
+    public static ModConfigSpec.BooleanValue DOUBLE_REPAIR_RATE_IN_SUN;
+    public static ModConfigSpec.BooleanValue DOUBLE_REPAIR_RATE_IN_RAIN;
+    public static ModConfigSpec.ConfigValue<Integer> REPAIR_EVERY_X_GAMETICK;
+    public static ModConfigSpec.ConfigValue<Integer> BASE_REPAIR_VALUE;
+    public static ModConfigSpec.BooleanValue ENABLE_EXPERIENCE_DRAIN;
+    public static ModConfigSpec.ConfigValue<Integer> BASE_EXPERIENCE_DRAIN_VALUE;
 
     static {
         setupFirstBlockConfig();

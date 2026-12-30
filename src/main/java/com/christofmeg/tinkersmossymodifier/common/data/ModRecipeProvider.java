@@ -2,50 +2,51 @@ package com.christofmeg.tinkersmossymodifier.common.data;
 
 import com.christofmeg.tinkersmossymodifier.TinkersMossyModifier;
 import com.christofmeg.tinkersmossymodifier.common.ModRegistries;
+import net.minecraft.core.HolderLookup;
 import net.minecraft.data.PackOutput;
-import net.minecraft.data.recipes.FinishedRecipe;
 import net.minecraft.data.recipes.RecipeCategory;
+import net.minecraft.data.recipes.RecipeOutput;
 import net.minecraft.data.recipes.RecipeProvider;
 import net.minecraft.data.recipes.ShapedRecipeBuilder;
-import net.minecraftforge.common.Tags;
+import net.neoforged.neoforge.common.Tags;
+import net.neoforged.neoforge.common.conditions.IConditionBuilder;
 import org.jetbrains.annotations.NotNull;
 import slimeknights.mantle.recipe.data.IRecipeHelper;
 import slimeknights.tconstruct.common.TinkerTags;
 import slimeknights.tconstruct.library.recipe.modifiers.adding.ModifierRecipeBuilder;
 import slimeknights.tconstruct.library.tools.SlotType;
 
-import java.util.function.Consumer;
+import java.util.concurrent.CompletableFuture;
 
-public class ModRecipeProvider extends RecipeProvider implements IRecipeHelper {
+public class ModRecipeProvider extends RecipeProvider implements IConditionBuilder, IRecipeHelper {
 
-    public ModRecipeProvider(PackOutput output) {
-        super(output);
+    public ModRecipeProvider(PackOutput packOutput, CompletableFuture<HolderLookup.Provider> completableFuture) {
+        super(packOutput, completableFuture);
     }
 
     @Override
-    public @NotNull String getModId() {
-        return TinkersMossyModifier.MOD_ID;
-    }
-
-    @Override
-    protected void buildRecipes(@NotNull Consumer<FinishedRecipe> consumer) {
+    public void buildRecipes(@NotNull RecipeOutput recipeOutput) {
         String upgradeSalvage = "tools/modifiers/salvage/upgrade/";
         String upgradeFolder = "tools/modifiers/upgrade/";
 
         ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModRegistries.BALL_OF_MOSS.get())
-                .define('m', Tags.Items.COBBLESTONE_MOSSY)
+                .define('m', Tags.Items.COBBLESTONES_MOSSY)
                 .pattern("mmm")
                 .pattern("mmm")
-                .pattern("mmm").unlockedBy("has_moss", has(Tags.Items.COBBLESTONE_MOSSY))
-                .save(consumer, TinkersMossyModifier.rl("ball_of_moss"));
+                .pattern("mmm").unlockedBy("has_moss", has(Tags.Items.COBBLESTONES_MOSSY))
+                .save(recipeOutput, TinkersMossyModifier.rl("ball_of_moss"));
 
         ModifierRecipeBuilder.modifier(ModRegistries.AUTO_REPAIR_MODIFIER)
                 .setTools(TinkerTags.Items.DURABILITY)
                 .addInput(ModRegistries.BALL_OF_MOSS.get())
                 .setSlots(SlotType.UPGRADE, 1)
                 .setMaxLevel(3)
-                .saveSalvage(consumer, prefix(ModRegistries.AUTO_REPAIR_MODIFIER, upgradeSalvage))
-                .save(consumer, prefix(ModRegistries.AUTO_REPAIR_MODIFIER, upgradeFolder));
+                .saveSalvage(recipeOutput, prefix(ModRegistries.AUTO_REPAIR_MODIFIER, upgradeSalvage))
+                .save(recipeOutput, prefix(ModRegistries.AUTO_REPAIR_MODIFIER, upgradeFolder));
     }
 
+    @Override
+    public @NotNull String getModId() {
+        return TinkersMossyModifier.MOD_ID;
+    }
 }

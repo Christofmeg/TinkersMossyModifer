@@ -3,28 +3,18 @@ package com.christofmeg.tinkersmossymodifier.common.data;
 import com.christofmeg.tinkersmossymodifier.TinkersMossyModifier;
 import com.christofmeg.tinkersmossymodifier.client.data.ModItemModelProvider;
 import com.christofmeg.tinkersmossymodifier.client.data.ModLanguageProvider;
-import net.minecraft.data.DataGenerator;
-import net.minecraft.data.PackOutput;
-import net.minecraftforge.common.data.ExistingFileHelper;
-import net.minecraftforge.data.event.GatherDataEvent;
-import net.minecraftforge.eventbus.api.SubscribeEvent;
-import net.minecraftforge.fml.common.Mod;
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.neoforge.data.event.GatherDataEvent;
 
-@Mod.EventBusSubscriber(modid = TinkersMossyModifier.MOD_ID, bus = Mod.EventBusSubscriber.Bus.MOD)
+@EventBusSubscriber(modid = TinkersMossyModifier.MOD_ID)
 public class DataGenerators {
 
     @SubscribeEvent
     public static void gatherData(GatherDataEvent event) {
-        DataGenerator gen = event.getGenerator();
-        PackOutput output = gen.getPackOutput();
-        ExistingFileHelper existingFileHelper = event.getExistingFileHelper();
-
-        boolean server = event.includeServer();
-        gen.addProvider(server, new ModRecipeProvider(output));
-
-        boolean client = event.includeClient();
-        gen.addProvider(client, new ModItemModelProvider(output, existingFileHelper));
-        gen.addProvider(client, new ModLanguageProvider(output, "en_us"));
+        event.getGenerator().addProvider(event.includeServer(), new ModRecipeProvider(event.getGenerator().getPackOutput(), event.getLookupProvider()));
+        event.getGenerator().addProvider(event.includeClient(), new ModItemModelProvider(event.getGenerator().getPackOutput(), event.getExistingFileHelper()));
+        event.getGenerator().addProvider(event.includeClient(), new ModLanguageProvider(event.getGenerator().getPackOutput()));
     }
 
 }

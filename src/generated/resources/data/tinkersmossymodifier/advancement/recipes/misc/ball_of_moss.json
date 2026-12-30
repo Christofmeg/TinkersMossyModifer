@@ -5,7 +5,7 @@
       "conditions": {
         "items": [
           {
-            "tag": "forge:cobblestone/mossy"
+            "items": "#c:cobblestones/mossy"
           }
         ]
       },
@@ -20,14 +20,13 @@
   },
   "requirements": [
     [
-      "has_moss",
-      "has_the_recipe"
+      "has_the_recipe",
+      "has_moss"
     ]
   ],
   "rewards": {
     "recipes": [
       "tinkersmossymodifier:ball_of_moss"
     ]
-  },
-  "sends_telemetry_event": false
+  }
 }
